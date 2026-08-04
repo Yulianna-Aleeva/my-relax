@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Сапёр</title>
+    <link rel="stylesheet" href="minesweeper.css">
+</head>
+<body class="menu-state">
+
+    <!-- Кнопка-иконка возврата на главную в левом верхнем углу -->
+    <a href="../../../index.html" class="portal-back-icon" title="В Yulianna's place">✨</a>
+
+    <div class="game-container">
+
+        <div class="main-zone">
+            <h1>Сапёр</h1>
+
+            <!-- Экран настроек перед игрой -->
+            <div id="setup-menu" class="setup-menu">
+                <div class="mode-selection">
+                    <label for="difficulty-select">Размер поля:</label>
+                    <select id="difficulty-select">
+                        <option value="8x8" selected>Классика (8 × 8, 10 мин)</option>
+                        <option value="10x10">Среднее (10 × 10, 15 мин)</option>
+                        <option value="12x12">Большое (12 × 12, 25 мин)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Верхняя информационная панель игры (Инструменты Сапёра) -->
+            <div id="game-panel" class="game-panel hidden">
+                <!-- Счетчик оставшихся мин -->
+                <div class="panel-box bombs-count">
+                    <span id="bombs-left">000</span>
+                </div>
+
+                <!-- Интерактивная кнопка-смайлик перезапуска -->
+                <button id="smiley-btn" class="smiley-btn">😊</button>
+
+                <!-- Секундомер прямого отсчета -->
+                <div class="panel-box timer-box">
+                    <span id="game-timer">000</span>
+                </div>
+            </div>
+
+            <!-- Главная кнопка старта / играть снова -->
+            <button id="main-action-btn" class="btn-primary">Начать игру</button>
+
+            <!-- Статус игры (Победа / Взрыв) -->
+            <div id="game-status" class="game-status hidden"></div>
+
+            <!-- Контейнер для динамического игрового поля -->
+            <div id="minesweeper-board" class="minesweeper-board hidden"></div>
+
+            <!-- Кнопки управления под полем -->
+            <button id="change-size-btn" class="btn-primary change-size-btn hidden">Изменить размер поля</button>
+            <button id="exit-menu-btn" class="btn-secondary hidden">Прервать игру</button>
+        </div>
+
+    </div>
+
+    <!-- Подключение главного управляющего модуля -->
+    <script type="module" src="minesweeper.js"></script>
+</body>
+</html>

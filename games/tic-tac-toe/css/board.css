@@ -1,0 +1,40 @@
+/* Координатная сетка игрового поля */
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    grid-template-rows: repeat(3, 100px);
+    gap: 10px;
+    background-color: #334155;
+    padding: 10px;
+    border-radius: 16px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* Базовый интерактивный стиль отдельной ячейки поля */
+.cell {
+    background-color: #e2e8f0;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    user-select: none;
+}
+
+/* Эффект легкого вдавливания ячейки при клике мышкой */
+.cell:active {
+    transform: scale(0.95);
+}
+
+/* Темно-зеленое цветовое выделение для установленного знака X */
+.cell[data-sign="X"] {
+    color: #166534;
+}
+
+/* Оранжевое цветовое выделение для установленного знака O */
+.cell[data-sign="O"] {
+    color: #ea580c;
+}
