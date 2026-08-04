@@ -1,28 +1,29 @@
 @import 'portal-base.css';
 
-/* Секции категорий */
+/* Секции категорий контента */
 .category-section {
     margin-bottom: 40px;
 }
 
+/* Тематические фиолетовые маркеры заголовков */
 .category-title {
     font-size: 1.5rem;
     color: #e2e8f0;
     margin-bottom: 20px;
-    border-left: 4px solid #c084fc; /* Фиолетовый маркер */
+    border-left: 4px solid #c084fc;
     padding-left: 10px;
 }
 
-/* Сетка CSS Grid: автоматически рассчитывает колонки */
+/* Координационная сетка для автоматического расчета колонок плиток */
 .games-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
     gap: 20px;
 }
 
-/* Базовый стиль карточки */
+/* Базовый стиль плитки карточки */
 .game-card {
-    background: #1a1a1e; /* Тёмный графит для плиток */
+    background: #1a1a1e;
     border: 1px solid #2d2d34;
     border-radius: 16px;
     padding: 24px;
@@ -37,40 +38,45 @@
                 border-color 0.3s ease;
 }
 
+/* Эстетичное оформление значков */
 .card-icon {
     font-size: 2.5rem;
 }
 
+/* Стили названий внутри карточек */
 .game-card h3 {
     font-size: 1.25rem;
     color: #f1f5f9;
 }
 
+/* Стили описания модулей */
 .game-card p {
     font-size: 0.9rem;
     color: #94a3b8;
     line-height: 1.4;
 }
 
-/* Активная карточка Крестиков-Ноликов */
+/* Интерактивное состояние активной плитки */
 .active-card {
     cursor: pointer;
     border-color: #c084fc;
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
 }
 
+/* Анимация парения плитки при наведении курсора */
 .active-card:hover {
     transform: translateY(-5px);
     border-color: #a855f7;
     box-shadow: 0 20px 25px -5px rgba(192, 132, 252, 0.15);
 }
 
-/* Карточки в разработке (Coming Soon) */
+/* Оформление карточек в режиме разработки */
 .coming-soon {
     opacity: 0.6;
     background: #111827;
 }
 
+/* Настройки ярлыка Скоро */
 .badge {
     position: absolute;
     top: 15px;

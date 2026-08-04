@@ -2,42 +2,57 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Yulianna's place</title>
+    <!-- Базовые глобальные стили оформления -->
+    <link rel="stylesheet" href="styles/portal-base.css">
+    <!-- Специфичные стили плиток и карточек категорий -->
     <link rel="stylesheet" href="styles/main-portal.css">
 </head>
 <body>
+
+    <!-- Главный контейнер содержимого портала -->
     <div class="portal-container">
+
+        <!-- Шапка с названием сайта -->
         <header class="portal-header">
-            <h1>Yulianna`s place</h1>
-            <p>Моё пространство для отдыха, ума и магии</p>
+            <h1>Yulianna's place</h1>
+            <p>Моё空間 для отдыха, ума и магии</p>
         </header>
 
-        <!-- Контейнеры для динамических блоков -->
-        <div id="games-section-wrapper"></div>
-        <div id="puzzles-section-wrapper"></div>
-        <div id="magic-section-wrapper"></div>
+        <!-- Контейнер для динамического вывода контента категорий -->
+        <main id="portal-content"></main>
+
     </div>
 
-    <!-- Скрипт-сборщик главной страницы -->
+    <!-- Логика сборщика страниц портала -->
     <script type="module">
-        async function loadBlock(elementId, filePath) {
-            try {
-                const response = await fetch(filePath);
-                if (response.ok) {
-                    document.getElementById(elementId).innerHTML = await response.text();
+        // Список доступных категорий для сборки
+        const categories = ['games', 'puzzles', 'magic'];
+        // Поиск главного контейнера на странице
+        const contentContainer = document.getElementById('portal-content');
+
+        // Поочередная загрузка HTML-фрагментов из папки portal
+        async function loadPortal() {
+            for (const cat of categories) {
+                try {
+                    // Запрос файлов из укороченной корневой папки
+                    const response = await fetch(`portal/${cat}.html`);
+                    if (response.ok) {
+                        // Отрисовка структуры блока в дереве страницы
+                        const html = await response.text();
+                        const wrapper = document.createElement('div');
+                        wrapper.innerHTML = html;
+                        contentContainer.appendChild(wrapper.firstElementChild);
+                    }
+                } catch (e) {
+                    // Логирование ошибок загрузки в консоль браузера
+                    console.error(`Ошибка загрузки категории ${cat}:`, e);
                 }
-            } catch (e) {
-                console.error('Ошибка загрузки блока:', filePath, e);
             }
         }
 
-        // Загружаем все категории разом
-        window.addEventListener('DOMContentLoaded', () => {
-            loadBlock('games-section-wrapper', 'components/portal/games.html');
-            loadBlock('puzzles-section-wrapper', 'components/portal/puzzles.html');
-            loadBlock('magic-section-wrapper', 'components/portal/magic.html');
-        });
+        // Запуск сборщика после полной готовности DOM-дерева
+        document.addEventListener('DOMContentLoaded', loadPortal);
     </script>
 </body>
 </html>

@@ -6,30 +6,35 @@
     font-family: 'Segoe UI', system-ui, sans-serif;
 }
 
+/* Настройки тела страницы в благородных аметистовых тонах */
 body {
-    background-color: #121214; /* Глубокий нейтральный угольно-графитовый */
+    background-color: #121214;
     color: #f8fafc;
     min-height: 100vh;
     padding: 40px 20px;
 }
 
+/* Ограничивающий контейнер контента сайта */
 .portal-container {
     max-width: 1200px;
     margin: 0 auto;
 }
 
+/* Верхняя шапка с заголовком пространства */
 .portal-header {
     text-align: center;
     margin-bottom: 50px;
 }
 
+/* Оформление главного названия портала с эффектом свечения */
 .portal-header h1 {
     font-size: 3rem;
-    color: #c084fc; /* Благородный аметистовый/фиолетовый акцент вместо синего */
+    color: #c084fc;
     text-shadow: 0 0 20px rgba(192, 132, 252, 0.2);
     margin-bottom: 10px;
 }
 
+/* Стили подзаголовка приветствия */
 .portal-header p {
     color: #94a3b8;
     font-size: 1.2rem;
