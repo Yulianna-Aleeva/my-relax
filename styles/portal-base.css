@@ -1,0 +1,36 @@
+/* Общие настройки для портала */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+    background-color: #121214; /* Глубокий нейтральный угольно-графитовый */
+    color: #f8fafc;
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+.portal-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.portal-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.portal-header h1 {
+    font-size: 3rem;
+    color: #c084fc; /* Благородный аметистовый/фиолетовый акцент вместо синего */
+    text-shadow: 0 0 20px rgba(192, 132, 252, 0.2);
+    margin-bottom: 10px;
+}
+
+.portal-header p {
+    color: #94a3b8;
+    font-size: 1.2rem;
+}

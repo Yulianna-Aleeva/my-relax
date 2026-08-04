@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yulianna's place</title>
+    <link rel="stylesheet" href="styles/main-portal.css">
+</head>
+<body>
+    <div class="portal-container">
+        <header class="portal-header">
+            <h1>Yulianna`s place</h1>
+            <p>Моё пространство для отдыха, ума и магии</p>
+        </header>
+
+        <!-- Контейнеры для динамических блоков -->
+        <div id="games-section-wrapper"></div>
+        <div id="puzzles-section-wrapper"></div>
+        <div id="magic-section-wrapper"></div>
+    </div>
+
+    <!-- Скрипт-сборщик главной страницы -->
+    <script type="module">
+        async function loadBlock(elementId, filePath) {
+            try {
+                const response = await fetch(filePath);
+                if (response.ok) {
+                    document.getElementById(elementId).innerHTML = await response.text();
+                }
+            } catch (e) {
+                console.error('Ошибка загрузки блока:', filePath, e);
+            }
+        }
+
+        // Загружаем все категории разом
+        window.addEventListener('DOMContentLoaded', () => {
+            loadBlock('games-section-wrapper', 'components/portal/games.html');
+            loadBlock('puzzles-section-wrapper', 'components/portal/puzzles.html');
+            loadBlock('magic-section-wrapper', 'components/portal/magic.html');
+        });
+    </script>
+</body>
+</html>

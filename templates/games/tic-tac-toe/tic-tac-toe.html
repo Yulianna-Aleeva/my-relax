@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Крестики-Нолики</title>
+    <link rel="stylesheet" href="tic-tac-toe.css">
+</head>
+<body class="menu-state">
+
+    <!-- Кнопка-иконка возврата на главную в левом верхнем углу -->
+    <a href="../../../index.html" class="portal-back-icon" title="В Yulianna's place">✨</a>
+
+    <div class="game-container">
+
+        <!-- Левая панель игрока X -->
+        <div class="side-panel side-x">
+            <h2>Игрок X</h2>
+            <div class="score-box">
+                <span id="score-x">0</span>
+            </div>
+        </div>
+
+        <!-- Центральная игровая зона -->
+        <div class="main-zone">
+            <h1>Крестики-Нолики</h1>
+
+            <!-- Настройки до начала игры -->
+            <div id="setup-menu" class="setup-menu">
+                <div class="mode-selection">
+                    <label>Режим игры:</label>
+                    <select id="game-mode">
+                        <option value="vs">Игрок VS Игрок</option>
+                        <option value="ai">Игрок VS Компьютер (AI)</option>
+                    </select>
+                </div>
+                <!-- Сюда подгружается scripts/utils/timer-control.html -->
+                <div id="timer-wrapper"></div>
+            </div>
+
+            <!-- Блок для тикающего таймера во время игры (вынесен из меню настроек) -->
+            <div id="active-timer-display" class="timer-display hidden">
+                Ход истекает: <span id="time-left">0</span> сек.
+            </div>
+
+            <!-- Верхняя кнопка (только для Старта или Играть снова) -->
+            <button id="main-action-btn" class="btn-primary">Начать игру</button>
+
+            <!-- Статус текущего хода -->
+            <div id="game-status" class="game-status hidden"></div>
+
+            <!-- Игровое поле -->
+            <div id="game-board" class="game-board hidden">
+                <div class="cell" data-index="0"></div>
+                <div class="cell" data-index="1"></div>
+                <div class="cell" data-index="2"></div>
+                <div class="cell" data-index="3"></div>
+                <div class="cell" data-index="4"></div>
+                <div class="cell" data-index="5"></div>
+                <div class="cell" data-index="6"></div>
+                <div class="cell" data-index="7"></div>
+                <div class="cell" data-index="8"></div>
+            </div>
+
+            <!-- Кнопки под игровым полем -->
+            <button id="reset-all-score-btn" class="btn-primary reset-score-btn hidden">Сбросить счёт</button>
+            <button id="exit-menu-btn" class="btn-secondary hidden">Прервать игру</button>
+        </div>
+
+        <!-- Правая панель игрока O -->
+        <div class="side-panel side-o">
+            <h2>Игрок O</h2>
+            <div class="score-box">
+                <span id="score-o">0</span>
+            </div>
+        </div>
+
+    </div>
+
+    <script type="module" src="tic-tac-toe.js"></script>
+</body>
+</html>

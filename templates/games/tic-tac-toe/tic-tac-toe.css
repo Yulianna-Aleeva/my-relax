@@ -1,0 +1,59 @@
+/* Собираем кусочки стилей из папки css */
+@import 'css/base.css';
+@import 'css/layout.css';
+@import 'css/panels.css';
+@import 'css/board.css';
+
+/* Стили для зоны кнопок и переключателей */
+.controls-zone {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 220px;
+}
+
+.btn-secondary {
+    padding: 12px 30px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: white;
+    background: #dc2626; /* Красный цвет для кнопки сброса/выхода */
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    text-align: center;
+}
+
+.btn-secondary:hover { background: #b91c1c; }
+.btn-secondary:active { transform: scale(0.98); }
+
+/* Кнопка возврата на главный портал */
+.btn-back-portal {
+    margin-top: 20px;
+    color: #4b5563;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+    font-size: 1rem;
+}
+
+.btn-back-portal:hover {
+    color: #111827;
+}
+
+/* Утилитарные классы */
+.timer-display { font-size: 0.9rem; color: #ef4444; font-weight: bold; margin-top: 5px; }
+
+.reset-score-btn {
+    margin-top: 10px;
+    background: #e2e8f0 !important;
+    color: #1e293b !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    padding: 8px 20px !important;
+    font-size: 1rem !important;
+}
+.reset-score-btn:hover {
+    background: #cbd5e1 !important;
+}
