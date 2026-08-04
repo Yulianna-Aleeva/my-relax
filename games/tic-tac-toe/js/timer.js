@@ -1,15 +1,22 @@
+import { board, getCurrentPlayer, togglePlayer, makeMove, gameMode } from '../tic-tac-toe.js';
+import { updateBackgroundAndStatus } from './screen-updater.js';
+import { getAiMove } from './ai-logic.js';
+
+// Состояние интервала и оставшегося времени ходов
 let timerInterval = null;
 export let timerDuration = 'none';
 let timeLeft = 0;
 
+// Установка длительности таймера на основе выбранных настроек
 export function setTimerDuration(duration) {
     timerDuration = duration;
 }
 
+// Запуск обратного отсчета секунд с обновлением текстовых блоков
 export function startTimer(onTimeOutCallback) {
     clearInterval(timerInterval);
 
-    // Ищем блок активного таймера на странице
+    // Ищем именно тот блок, который виден игроку под заголовком
     const timerDisplay = document.getElementById('active-timer-display');
     const timeLeftSpan = document.getElementById('time-left');
 
@@ -25,10 +32,9 @@ export function startTimer(onTimeOutCallback) {
     timerInterval = setInterval(() => {
         timeLeft--;
 
-        // Обновляем основной счетчик
+        // Дублируем обновление текста в два блока на всякий случай
         if (timeLeftSpan) timeLeftSpan.textContent = timeLeft;
 
-        // Безопасно ищем дублирующий счетчик в шаблоне, если он там есть
         const menuTimeLeftSpan = document.querySelector('#timer-wrapper #time-left');
         if (menuTimeLeftSpan) menuTimeLeftSpan.textContent = timeLeft;
 
@@ -41,6 +47,7 @@ export function startTimer(onTimeOutCallback) {
     }, 1000);
 }
 
+// Принудительная остановка тиканья интервала и скрытие панели
 export function stopTimer() {
     clearInterval(timerInterval);
     const timerDisplay = document.getElementById('active-timer-display');

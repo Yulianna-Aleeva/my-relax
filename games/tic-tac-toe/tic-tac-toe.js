@@ -1,4 +1,3 @@
-import { getRandomFirstPlayer } from '../../../scripts/utils/random.js';
 import { getAiMove } from './js/ai-logic.js';
 import { checkGameResult } from './js/win-checker.js';
 import { startTimer, stopTimer, setTimerDuration } from './js/timer.js';
@@ -6,12 +5,14 @@ import {
     updateBackgroundAndStatus, drawSignInCell, updateScoreBoard, resetBackgroundToMenu
 } from './js/screen-updater.js';
 
+// Глобальное состояние игры
 export let board = ['', '', '', '', '', '', '', '', ''];
 export let currentPlayer = 'X';
 export let isGameActive = false;
 export let gameMode = 'vs';
 export let scores = { X: 0, O: 0 };
 
+// Получение элементов управления из разметки
 const gameBoard = document.getElementById('game-board');
 const cells = document.querySelectorAll('.cell');
 const mainActionBtn = document.getElementById('main-action-btn');
@@ -19,25 +20,12 @@ const exitMenuBtn = document.getElementById('exit-menu-btn');
 const resetAllScoreBtn = document.getElementById('reset-all-score-btn');
 const setupMenu = document.getElementById('setup-menu');
 const gameStatus = document.getElementById('game-status');
-const timerWrapper = document.getElementById('timer-wrapper');
 
-// Запускаем инициализацию только после полной сборки модуля
+// Запускаем инициализацию сразу
 init();
 
-async function init() {
-    await loadTimerTemplate();
+function init() {
     setupEventListeners();
-}
-
-async function loadTimerTemplate() {
-    try {
-        const response = await fetch('../../../scripts/utils/timer-control.html');
-        if (response.ok) {
-            timerWrapper.innerHTML = await response.text();
-        }
-    } catch (e) {
-        console.error('Ошибка таймера:', e);
-    }
 }
 
 function setupEventListeners() {
@@ -45,6 +33,11 @@ function setupEventListeners() {
     exitMenuBtn.addEventListener('click', stopGame);
     resetAllScoreBtn.addEventListener('click', resetAllScores);
     cells.forEach(cell => cell.addEventListener('click', handleCellClick));
+}
+
+// Локальный выбор случайного первого игрока взамен внешней утилиты
+function getRandomFirstPlayer() {
+    return Math.random() < 0.5 ? 'X' : 'O';
 }
 
 export function togglePlayer() {
@@ -72,9 +65,7 @@ function startGame() {
     setupMenu.classList.add('hidden');
     gameBoard.classList.remove('hidden');
     gameStatus.classList.remove('hidden');
-
     mainActionBtn.classList.add('hidden');
-
     resetAllScoreBtn.classList.remove('hidden');
     exitMenuBtn.textContent = 'Прервать игру';
     exitMenuBtn.classList.remove('hidden');
@@ -84,7 +75,6 @@ function startGame() {
         cell.removeAttribute('data-sign');
     });
 
-    // Случайный первый ход
     currentPlayer = getRandomFirstPlayer();
     updateBackgroundAndStatus();
     runTimerLogic();
@@ -101,7 +91,6 @@ function stopGame() {
     setupMenu.classList.remove('hidden');
     gameBoard.classList.add('hidden');
     gameStatus.classList.add('hidden');
-
     mainActionBtn.textContent = 'Начать игру';
     mainActionBtn.classList.remove('hidden');
     exitMenuBtn.classList.add('hidden');
@@ -120,7 +109,6 @@ function handleCellClick(event) {
 
 function runTimerLogic() {
     startTimer(() => {
-        // Логика при истечении времени (0 сек)
         if (!isGameActive) return;
 
         togglePlayer();
@@ -134,6 +122,7 @@ function runTimerLogic() {
     });
 }
 
+// Вынесен из меню настроек
 export function makeMove(index) {
     if (!isGameActive) return;
 

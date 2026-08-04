@@ -1,0 +1,41 @@
+/* Базовые цвета и настройки шрифтов страницы */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.5s ease;
+}
+
+/* Двухцветный фон меню настроек: левая половина под цвет X (салатовый), правая под цвет O (персиковый) */
+body.menu-state {
+    background: linear-gradient(to right, #dcfce7 50%, #ffedd5 50%); /* Светло-зеленый цвет для X и нежно-оранжевый цвет для O */
+}
+
+/* Изменение фона страницы при переходе хода к знаку X */
+body.turn-x {
+    background: #dcfce7; /* Светло-зеленый цвет для фона игрока X */
+}
+
+/* Изменение фона страницы при переходе хода к знаку O */
+body.turn-o {
+    background: #ffedd5; /* Нежно-оранжевый цвет для фона игрока O */
+}
+
+/* Иконка-кнопка немедленного возврата в главное меню портала */
+.portal-back-icon {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-size: 2rem;
+    text-decoration: none;
+    transition: transform 0.2s ease;
+}
+
+/* Легкая анимация покачивания иконки при наведении курсора */
+.portal-back-icon:hover {
+    transform: scale(1.2);
+}
