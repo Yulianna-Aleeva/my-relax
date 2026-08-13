@@ -2,64 +2,78 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Сапёр</title>
+    <title>Сапёр — Зона Отдыха</title>
+    <!-- Подключаем базовые стили портала, чтобы дизайн стал темным и уютным -->
+    <link rel="stylesheet" href="../../styles/portal-base.css">
     <link rel="stylesheet" href="minesweeper.css">
 </head>
-<body class="menu-state">
+<body>
 
-    <!-- Кнопка-иконка возврата на главную в левом верхнем углу -->
-    <a href="../../../index.html" class="portal-back-icon" title="В Yulianna's place">✨</a>
+    <div class="portal-container">
 
-    <div class="game-container">
+        <!-- Верхняя игровая шапка с Луной/Солнцем и печеньками -->
+        <header class="game-header">
+            <!-- Светило игры (Луна/Солнце) контролируется из emoji.js -->
+            <div id="game-luminary" class="game-luminary-icon"></div>
 
-        <div class="main-zone">
-            <h1>Сапёр</h1>
-
-            <!-- Экран настроек перед игрой -->
-            <div id="setup-menu" class="setup-menu">
-                <div class="mode-selection">
-                    <label for="difficulty-select">Размер поля:</label>
-                    <select id="difficulty-select">
-                        <option value="8x8" selected>Классика (8 × 8, 10 мин)</option>
-                        <option value="10x10">Среднее (10 × 10, 15 мин)</option>
-                        <option value="12x12">Большое (12 × 12, 25 мин)</option>
-                    </select>
-                </div>
+            <div class="game-title-box">
+                <a href="../../index.html" class="btn-back">На главную</a>
+                <h1 id="game-title">Сапёр Блиц</h1>
             </div>
 
-            <!-- Верхняя информационная панель игры (Инструменты Сапёра) -->
-            <div id="game-panel" class="game-panel hidden">
-                <!-- Счетчик оставшихся мин -->
-                <div class="panel-box bombs-count">
-                    <span id="bombs-left">000</span>
-                </div>
+            <!-- Баланс печенек всегда справа -->
+            <div class="cookie-display">
+                <span id="game-cookie-count">100</span>
+                <span id="game-cookie-icon"></span>
+            </div>
+        </header>
 
-                <!-- Интерактивная кнопка-смайлик перезапуска -->
-                <button id="smiley-btn" class="smiley-btn">😊</button>
+        <!-- Экран выбора сложности перед началом игры -->
+        <div id="setup-screen" class="setup-box">
+            <h2>Выберите уровень блиц-игры</h2>
+            <div class="select-wrapper">
+                <select id="difficulty-select">
+                    <option value="easy">Легкий (8 × 8, Блиц: 1 мин)</option>
+                    <option value="medium">Средний (16 × 16, Блиц: 3 мин)</option>
+                    <option value="hard">Большой (30 × 16, Блиц: 5 мин)</option>
+                </select>
+            </div>
+            <button id="start-btn" class="btn-primary">Начать копать газон</button>
+        </div>
 
-                <!-- Секундомер прямого отсчета -->
-                <div class="panel-box timer-box">
-                    <span id="game-timer">000</span>
-                </div>
+        <!-- Игровая панель управления (показывается во время игры) -->
+        <div id="game-panel" class="game-panel hidden">
+            <!-- Счетчик оставшихся мин (подсолнухов) -->
+            <div class="panel-stat">
+                <span class="stat-label">Осталось мин:</span>
+                <span id="mines-count" class="stat-value">000</span>
             </div>
 
-            <!-- Главная кнопка старта / играть снова -->
-            <button id="main-action-btn" class="btn-primary">Начать игру</button>
+            <!-- Интерактивный смайлик состояния -->
+            <button id="smiley-btn" class="smiley-button"></button>
 
-            <!-- Статус игры (Победа / Взрыв) -->
-            <div id="game-status" class="game-status hidden"></div>
+            <!-- Блиц-таймер обратного отсчета -->
+            <div class="panel-stat">
+                <span class="stat-label">Время блица:</span>
+                <span id="game-timer" class="stat-value">000</span>
+            </div>
+        </div>
 
-            <!-- Контейнер для динамического игрового поля -->
-            <div id="minesweeper-board" class="minesweeper-board hidden"></div>
+        <!-- Контейнер для нашего шахматного игрового поля -->
+        <div id="minesweeper-board" class="minesweeper-board hidden"></div>
 
-            <!-- Кнопки управления под полем -->
-            <button id="change-size-btn" class="btn-primary change-size-btn hidden">Изменить размер поля</button>
-            <button id="exit-menu-btn" class="btn-secondary hidden">Прервать игру</button>
+        <!-- Нижняя панель с тактическими подсказками и управлением -->
+        <div id="controls-panel" class="controls-panel hidden">
+            <div class="hints-box">
+                <button id="hint-safe-btn" class="btn-hint">Безопасное место (5)</button>
+                <button id="hint-radar-btn" class="btn-hint">Локатор мин (5)</button>
+            </div>
+            <button id="abandon-btn" class="btn-danger">Прервать игру</button>
         </div>
 
     </div>
 
-    <!-- Подключение главного управляющего модуля -->
+    <!-- Подключаем основной скрипт игры как модуль для работы с emoji.js -->
     <script type="module" src="minesweeper.js"></script>
 </body>
 </html>
