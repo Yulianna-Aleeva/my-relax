@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Тест эффекта воды и звука Бульк</title>
+    <style>
+        /* Тестовый темный фон страницы */
+        body {
+            background-color: #121214;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: sans-serif;
+        }
+
+        /* Наше игровое поле-сетка */
+        .minesweeper-board {
+            display: grid;
+            grid-template-columns: repeat(4, 40px); /* Сетка 4х4 */
+            gap: 2px;
+            background-color: #121214;
+            padding: 10px;
+            border-radius: 8px;
+            user-select: none;
+        }
+
+        /* Закрытая ячейка — темный газон */
+        .cell {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+            background-color: #1b3a24; /* Темно-зеленый газон */
+        }
+
+        /* Шахматный рисунок для газона */
+        .cell:nth-child(even) {
+            background-color: #142e1c; /* Еще более темный газон */
+        }
+
+        /* Открытая ячейка воды */
+        .cell.opened.water {
+            background-color: #1e3a5f; /* Спокойный синий фон воды */
+            cursor: default;
+        }
+
+        /* Анимация растекания воды из центра */
+        .cell.water::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, #38bdf8 0%, transparent 70%);
+            animation: waterSpread 0.4s ease-out forwards;
+        }
+
+        /* Открытая земля */
+        .cell.opened.earth {
+            background-color: #4a3728;
+            color: #f8fafc;
+            cursor: default;
+        }
+
+        @keyframes waterSpread {
+            0% { transform: scale(0); opacity: 1; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="minesweeper-board">
+        <!-- Нажмите на первые две ячейки для эффекта булькающего звука и растекания воды -->
+        <div class="cell" onclick="triggerWater(this)"></div>
+        <div class="cell" onclick="triggerWater(this)"></div>
+        <!-- Земля для примера -->
+        <div class="cell opened earth">1</div>
+        <div class="cell opened earth">2</div>
+    </div>
+
+    <script>
+        function triggerWater(cell) {
+            // Защита от повторного клика
+            if (cell.classList.contains('opened')) return;
+
+            // Включаем стили воды и анимацию
+            cell.classList.add('opened', 'water');
+
+            try {
+                // Создаем аудио-контекст
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+                // Создаем генератор звуковой волны и узел громкости
+                const osc = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+
+                osc.type = 'sine';
+
+                // Настоящая магия эффекта "Бульк": звук резко взлетает с баса (150 Гц) до высоких частот (650 Гц)
+                osc.frequency.setValueAtTime(150, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(650, audioCtx.currentTime + 0.12);
+
+                // Управление громкостью (мгновенное нарастание и мягкий водяной хвост затухания)
+                gainNode.gain.setValueAtTime(0.01, audioCtx.currentTime);
+                gainNode.gain.linearRampToValueAtTime(0.3, audioCtx.currentTime + 0.02); // Пик звука капли
+                gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.45); // Затухание
+
+                // Связываем узлы и выводим на динамики
+                osc.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+
+                // Запускаем генератор
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.45);
+
+            } catch(e) {
+                console.log("Кликните по экрану, чтобы активировать звук");
+            }
+        }
+    </script>
+</body>
+</html>

@@ -10,26 +10,91 @@
 </head>
 <body>
 
-    <!-- Главный контейнер содержимого портала -->
-    <div class="portal-container">
+<!-- Главный контейнер содержимого портала -->
+<div class="portal-container">
 
-        <!-- Шапка с названием сайта -->
-        <header class="portal-header">
-            <h1>Yulianna's place</h1>
-            <p>Моё空間 для отдыха, ума и магии</p>
-        </header>
+    <!-- Шапка с названием сайта, светилом и печеньками -->
+    <header class="portal-header">
+        <!-- Светило: Луна (обычный режим) или Солнце (режим бога) -->
+        <div id="theme-luminary" class="luminary-icon">🌙</div>
 
-        <!-- Контейнер для динамического вывода контента категорий -->
-        <main id="portal-content"></main>
+        <!-- Текстовый блок по центру -->
+        <div class="header-text">
+            <h1 id="portal-title">Yulianna's place</h1>
+            <p>Моё место для отдыха, ума и магии</p>
+        </div>
 
-    </div>
+        <!-- Баланс печенек справа -->
+        <div id="cookie-balance" class="cookie-balance-box">
+            <span id="cookie-count">100</span> <span class="cookie-emoji">🍪</span>
+        </div>
+    </header>
 
-    <!-- Логика сборщика страниц портала -->
+
+    <!-- Контейнер для динамического вывода контента категорий -->
+    <main id="portal-content"></main>
+
+</div>
+
+    <!-- Логика сборщика страниц портала и режима Бога -->
     <script type="module">
         // Список доступных категорий для сборки
         const categories = ['games', 'puzzles', 'magic'];
         // Поиск главного контейнера на странице
         const contentContainer = document.getElementById('portal-content');
+
+        // Элементы шапки для режима Бога
+        const header = document.querySelector('.portal-header');
+        const luminary = document.getElementById('theme-luminary');
+        const cookieCount = document.getElementById('cookie-count');
+
+        // Переменные для чит-кода
+        let inputBuffer = "";
+        const godCode = "1965";
+        const normalCode = "5691";
+
+        // Функция обновления внешнего вида шапки
+        function updateHeaderUI() {
+            const isGodMode = localStorage.getItem("godMode") === "true";
+
+            if (isGodMode) {
+                header.classList.add("god-mode");
+                luminary.innerText = "☀️";
+                cookieCount.innerText = "♾️";
+            } else {
+                header.classList.remove("god-mode");
+                luminary.innerText = "🌙";
+                // Возвращаем обычные печеньки (если их нет в памяти, ставим 100)
+                cookieCount.innerText = localStorage.getItem("userCookies") || "100";
+            }
+        }
+
+        // Слушатель клавиатуры для ввода кода
+        window.addEventListener("keydown", (event) => {
+            // Собираем только одиночные символы (цифры)
+            if (event.key.length === 1) {
+                inputBuffer += event.key;
+
+                // Держим в буфере только последние 4 нажатых символа
+                if (inputBuffer.length > 4) {
+                    inputBuffer = inputBuffer.substring(inputBuffer.length - 4);
+                }
+
+                // Активация режима Бога
+                if (inputBuffer === godCode) {
+                    localStorage.setItem("godMode", "true");
+                    updateHeaderUI();
+                    inputBuffer = ""; // Сбрасываем буфер
+                }
+
+                // Возврат в обычный режим
+                if (inputBuffer === normalCode) {
+                    localStorage.setItem("godMode", "false");
+                    updateHeaderUI();
+                    inputBuffer = ""; // Сбрасываем буфер
+                }
+            }
+        });
 
         // Поочередная загрузка HTML-фрагментов из папки portal
         async function loadPortal() {
@@ -51,8 +116,13 @@
             }
         }
 
-        // Запуск сборщика после полной готовности DOM-дерева
-        document.addEventListener('DOMContentLoaded', loadPortal);
+        // Запуск сборщика и проверка режима бога при загрузке страницы
+        document.addEventListener('DOMContentLoaded', () => {
+            loadPortal();
+            updateHeaderUI(); // Проверяем сохраненный режим при открытии сайта
+        });
     </script>
+
+
 </body>
 </html>

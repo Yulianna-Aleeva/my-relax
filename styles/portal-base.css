@@ -39,3 +39,57 @@ body {
     color: #94a3b8;
     font-size: 1.2rem;
 }
+
+/* Новая раскладка шапки для выравнивания элементов */
+.portal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 50px; /* Сохраняем ваш отступ */
+    position: relative;
+}
+
+/* Центрируем блок текста независимо от размеров боковых иконок */
+.header-text {
+    flex-grow: 1;
+    text-align: center;
+}
+
+/* Крупное светило слева */
+.luminary-icon {
+    font-size: 3.5rem; /* Крупная заметная луна/солнце */
+    user-select: none;
+    line-height: 1;
+    min-width: 80px;
+    text-align: left;
+}
+
+/* Комфортный блок печенек справа */
+.cookie-balance-box {
+    font-size: 1.8rem; /* Комфортный, хорошо читаемый размер */
+    font-weight: 600;
+    color: #f8fafc;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 80px;
+    justify-content: flex-end;
+    user-select: none;
+}
+
+.cookie-emoji {
+    font-size: 2rem; /* Эмодзи печеньки чуть крупнее текста */
+}
+
+/* --- СТИЛИ ДЛЯ РЕЖИМА БОГА (Активируются через JS) --- */
+
+/* Спокойный, благородный золотой цвет для заголовка */
+.portal-header.god-mode h1 {
+    color: #f59e0b; /* Приглушенный янтарно-золотой оттенок */
+    text-shadow: 0 0 25px rgba(245, 158, 11, 0.35); /* Мягкое благородное свечение */
+}
+
+/* Золотой цвет для счетчика бесконечных печенек */
+.portal-header.god-mode .cookie-balance-box {
+    color: #f59e0b;
+}
