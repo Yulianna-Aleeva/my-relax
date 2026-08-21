@@ -2,105 +2,67 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Yulianna's place</title>
-    <!-- Базовые глобальные стили оформления -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MY-RELAX — виртуальный отдых</title>
+    <!-- Подключение стилей оформления главного портала -->
     <link rel="stylesheet" href="styles/portal-base.css">
-    <!-- Специфичные стили плиток и карточек категорий -->
     <link rel="stylesheet" href="styles/main-portal.css">
 </head>
 <body>
 
-<!-- Главный контейнер содержимого портала -->
-<div class="portal-container">
+    <!-- Главная центрирующая обертка всего сайта -->
+    <div class="portal-container">
 
-    <!-- Шапка с названием сайта, светилом и печеньками -->
-    <header class="portal-header">
-        <!-- Светило: Луна (обычный режим) или Солнце (режим бога) -->
-        <div id="theme-luminary" class="luminary-icon">🌙</div>
+        <!-- Шапка сайта с иконкой режима и валютой -->
+        <header class="portal-header">
+            <div class="header-left">
+                <!-- Элемент светила: заполняется динамически (луна/солнце) -->
+                <span id="theme-luminary" class="header-icon"></span>
+            </div>
+            <div class="header-center">
+                <!-- Твой оригинальный заголовок со скриншота -->
+                <h1 class="portal-title">Yulianna's place</h1>
+                <!-- Твой оригинальный подзаголовок со скриншота -->
+                <p class="portal-subtitle">Моё место для отдыха, ума и магии</p>
+            </div>
+            <div class="header-right">
+                <!-- Счётчик валюты портала -->
+                <div class="cookie-container">
+                    <!-- Значение баланса: заполняется динамически (число/бесконечность) -->
+                    <span id="cookie-count" class="cookie-text"></span>
+                    <!-- Иконка валюты: заполняется динамически из emoji.js -->
+                    <span id="cookie-static-icon" class="cookie-icon"></span>
+                </div>
+            </div>
+        </header>
 
-        <!-- Текстовый блок по центру -->
-        <div class="header-text">
-            <h1 id="portal-title">Yulianna's place</h1>
-            <p>Моё место для отдыха, ума и магии</p>
-        </div>
+        <!-- Главный контейнер, куда сборщик подгрузит блоки игр и магии -->
+        <main id="portal-content" class="portal-main">
+            <!-- Сюда динамически вставляются блоки из папки portal/ -->
+        </main>
 
-        <!-- Баланс печенек справа -->
-        <div id="cookie-balance" class="cookie-balance-box">
-            <span id="cookie-count">100</span> <span class="cookie-emoji">🍪</span>
-        </div>
-    </header>
+    </div>
 
+    <!-- Подключение единой базы эмодзи проекта -->
+    <script src="portal/emoji.js"></script>
 
-    <!-- Контейнер для динамического вывода контента категорий -->
-    <main id="portal-content"></main>
+    <!-- Подключение единого скрипта режима Бога -->
+    <script src="portal/god-mode.js"></script>
 
-</div>
-
-    <!-- Логика сборщика страниц портала и режима Бога -->
+    <!-- Логика сборщика страниц портала -->
     <script type="module">
-        // Список доступных категорий для сборки
+        // Список доступных категорий для сборки страниц
         const categories = ['games', 'puzzles', 'magic'];
-        // Поиск главного контейнера на странице
-        const contentContainer = document.getElementById('portal-content');
-
-        // Элементы шапки для режима Бога
-        const header = document.querySelector('.portal-header');
-        const luminary = document.getElementById('theme-luminary');
-        const cookieCount = document.getElementById('cookie-count');
-
-        // Переменные для чит-кода
-        let inputBuffer = "";
-        const godCode = "1965";
-        const normalCode = "5691";
-
-        // Функция обновления внешнего вида шапки
-        function updateHeaderUI() {
-            const isGodMode = localStorage.getItem("godMode") === "true";
-
-            if (isGodMode) {
-                header.classList.add("god-mode");
-                luminary.innerText = "☀️";
-                cookieCount.innerText = "♾️";
-            } else {
-                header.classList.remove("god-mode");
-                luminary.innerText = "🌙";
-                // Возвращаем обычные печеньки (если их нет в памяти, ставим 100)
-                cookieCount.innerText = localStorage.getItem("userCookies") || "100";
-            }
-        }
-
-        // Слушатель клавиатуры для ввода кода
-        window.addEventListener("keydown", (event) => {
-            // Собираем только одиночные символы (цифры)
-            if (event.key.length === 1) {
-                inputBuffer += event.key;
-
-                // Держим в буфере только последние 4 нажатых символа
-                if (inputBuffer.length > 4) {
-                    inputBuffer = inputBuffer.substring(inputBuffer.length - 4);
-                }
-
-                // Активация режима Бога
-                if (inputBuffer === godCode) {
-                    localStorage.setItem("godMode", "true");
-                    updateHeaderUI();
-                    inputBuffer = ""; // Сбрасываем буфер
-                }
-
-                // Возврат в обычный режим
-                if (inputBuffer === normalCode) {
-                    localStorage.setItem("godMode", "false");
-                    updateHeaderUI();
-                    inputBuffer = ""; // Сбрасываем буфер
-                }
-            }
-        });
 
         // Поочередная загрузка HTML-фрагментов из папки portal
         async function loadPortal() {
+            // Поиск главного контейнера на странице
+            const contentContainer = document.getElementById('portal-content');
+            if (!contentContainer) return;
+
             for (const cat of categories) {
                 try {
-                    // Запрос файлов из укороченной корневой папки
+                    // Запрос файлов из папки portal
                     const response = await fetch(`portal/${cat}.html`);
                     if (response.ok) {
                         // Отрисовка структуры блока в дереве страницы
@@ -116,13 +78,8 @@
             }
         }
 
-        // Запуск сборщика и проверка режима бога при загрузке страницы
-        document.addEventListener('DOMContentLoaded', () => {
-            loadPortal();
-            updateHeaderUI(); // Проверяем сохраненный режим при открытии сайта
-        });
+        // Запуск сборщика страниц
+        document.addEventListener('DOMContentLoaded', loadPortal);
     </script>
-
-
 </body>
 </html>
