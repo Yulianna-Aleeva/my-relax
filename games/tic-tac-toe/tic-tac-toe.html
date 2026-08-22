@@ -15,21 +15,21 @@
                 <span id="theme-luminary" class="header-icon"></span>
             </div>
             <div class="header-center">
-                <!-- Центр пустой для баланса сетки -->
+                <!-- Центр пустой для сохранения баланса сетки -->
             </div>
             <div class="header-right">
                 <!-- Счётчик валюты портала -->
                 <div class="cookie-container">
                     <!-- Значение баланса: заполняется динамически (число/бесконечность) -->
                     <span id="cookie-count" class="cookie-text"></span>
-                    <!-- Иконка валюты: заполняется динамически из emoji.js -->
+                    <!-- Иконка валюты: сохраняется оригинальный графический элемент основы -->
                     <span id="cookie-static-icon" class="cookie-icon"></span>
                 </div>
             </div>
         </header>
     </div>
 
-    <!-- Игровой контейнер опускаем чуть ниже шапки встроенным отступом -->
+    <!-- Игровой контейнер с отступом сверху для исключения перекрытия шапкой -->
     <div class="game-container" style="margin-top: 100px;">
         <!-- Левая панель игрока X -->
         <div class="side-panel side-x">
@@ -54,22 +54,21 @@
                     <label>Таймер на ход:</label>
                     <select id="timer-select">
                         <option value="none">Без таймера</option>
-                        <option value="15">15 сек</option>
-                        <option value="30">30 сек</option>
-                        <option value="45">45 сек</option>
-                        <option value="60">60 сек</option>
+                        <option value="5">5 секунд</option>
+                        <option value="10">10 секунд</option>
+                        <option value="15">15 секунд</option>
                     </select>
                 </div>
             </div>
-            <!-- Блок для тикающего таймера во время игры (вынесен из меню настроек) -->
+            <!-- Блок для тикающего таймера во время игры -->
             <div id="active-timer-display" class="timer-display hidden">
                 Ход истекает: <span id="time-left">0</span> сек.
             </div>
-            <!-- Верхняя кнопка (только для Старта или Играть снова) -->
+            <!-- Верхняя кнопка старта или перезапуска матча -->
             <button id="main-action-btn" class="btn-primary">Начать игру</button>
-            <!-- Статус текущего хода -->
+            <!-- Status текущего хода -->
             <div id="game-status" class="game-status hidden"></div>
-            <!-- Игровое поле -->
+            <!-- Игровое поле из 9 ячеек -->
             <div id="game-board" class="game-board hidden">
                 <div class="cell" data-index="0"></div>
                 <div class="cell" data-index="1"></div>
@@ -94,12 +93,21 @@
         </div>
     </div>
 
-    <!-- Подключение единой базы эмодзи проекта (путь из папки игры на два уровня вверх) -->
+    <!-- Подключение глобальных ресурсов портала -->
     <script src="../../portal/emoji.js"></script>
-
-    <!-- Подключение единого скрипта режима Бога (путь из папки игры на два уровня вверх) -->
     <script src="../../portal/god-mode.js"></script>
 
-    <script type="module" src="tic-tac-toe.js"></script>
+    <!-- Подключение изолированных блоков логики игры -->
+    <script src="js/menu_controller.js"></script>
+    <script src="js/computer-mind.js"></script>
+    <script src="js/victory-check.js"></script>
+    <script src="js/step-timer.js"></script>
+    <script src="js/score-tracker.js"></script>
+    <script src="js/visual-manager.js"></script>
+    <script src="js/turn-sequence.js"></script>
+    <script src="js/round-logic.js"></script>
+
+    <!-- Подключение главного диспетчера сборки -->
+    <script src="tic-tac-toe.js"></script>
 </body>
 </html>
