@@ -281,3 +281,11 @@ function returnToSetup() {
 
 // --- СЛУШАТЕЛИ КНОПОК ---
 elStartBtn.addEventListener('click', startGame);
+// Перезапуск игры кликом на смайлик
+elSmileyBtn.addEventListener('click', () => {
+    if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+    }
+    startGame();
+});
