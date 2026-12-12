@@ -78,6 +78,7 @@ function playWaterSound() {
 
 // --- 3. СТАРТ ИГРЫ И ПЕРЕКЛЮЧЕНИЕ ЭКРАНОВ ---
 function startGame() {
+    if (timerId) {clearInterval(timerId);timerId = null;}
     currentDifficulty = selectDiff.value;
     const config = DIFFICULTY_SETTINGS[currentDifficulty];
 
