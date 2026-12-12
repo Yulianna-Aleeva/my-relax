@@ -1,6 +1,3 @@
-// Импортируем нашу единую базу смайликов
-import { EmojiConfig } from '../../portal/emoji.js';
-
 // --- НАСТРОЙКИ УРОВНЕЙ СЛОЖНОСТИ ---
 const DIFFICULTY_SETTINGS = {
     easy:   { rows: 8,  cols: 8,  mines: 10, time: 60,  reward: 3,  speedBonus: 2 },
@@ -157,7 +154,7 @@ function generateMines(startRow, startCol) {
         const c = Math.floor(Math.random() * config.cols);
 
         // Первый клик и его окружение должны быть абсолютно чистыми от мин
-        if (!board[r][c].isMine && Math.abs(r - startRow) > 1 || Math.abs(c - startCol) > 1) {
+        if (!board[r][c].isMine && (Math.abs(r - startRow) > 1 || Math.abs(c - startCol) > 1)) {
             board[r][c].isMine = true;
             placed++;
         }
@@ -237,7 +234,7 @@ function triggerExplosion(row, col) {
 function checkWinCondition() {
     const config = DIFFICULTY_SETTINGS[currentDifficulty];
     const totalCells = config.rows * config.cols;
-    const openedCells = board.flat().filter(c =>延c.isOpened).length;
+    const openedCells = board.flat().filter(c => c.isOpened).length;
 
     if (openedCells === totalCells - config.mines) {
         isGameOver = true;
